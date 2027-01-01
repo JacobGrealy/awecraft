@@ -27,12 +27,13 @@ touches `godot/world/*` or the lighting path. UI/tool-only tickets get SMOKE onl
 
 ## Serve check and reporting
 
-- `curl -sI http://127.0.0.1:8080/AweCraft.exe` → **200**, and `curl -sI http://127.0.0.1:5180/` →
+- `curl -sI http://127.0.0.1:8080/AweCraft.exe` → **200**, and `curl -sI http://127.0.0.1:5182/projects/awecraft` →
   **200**. The `:8080` download daemon serves `exports/windows/` **from disk**, so a new build needs
   no restart; `AweCraft.exe` (un-stamped) is the always-latest copy = the serve contract.
 - `:8443` is **dead** (the web product is gone) — never gate on it (`godot/OPS.md` §3).
 - Report running servers with **both** addresses: `http://localhost:8080/AweCraft.exe` and
-  `http://192.168.0.224:8080/AweCraft.exe`; board `http://192.168.0.224:5180/`.
+  `http://192.168.0.224:8080/AweCraft.exe`; shared backlog `http://127.0.0.1:5182/projects/awecraft`.
+  The owner-approved board is `http://192.168.0.224:5182/projects/awecraft` (no password, **all source IPs allowed** via `--allow-all-clients`, superseding the earlier `192.168.0.0/24`-only restriction — anyone who can reach an approved URL can view/edit). See sibling AweDone's `docs/lan-serving.md`; do not restart the retired `:5180` daemon or weaken Host/Origin/CSRF/revision checks.
 - A heavy failure is an **honest deviation + a follow-up ticket**, or a bounce — never a silent
   re-baseline. Commit/push only after the heavy stage passes (`awecraft-closeout`).
 
